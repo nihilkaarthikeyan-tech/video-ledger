@@ -288,36 +288,44 @@ export default function LedgerView({ profileId, profile, isOwner, currentUser })
 
     return (
       <div key={v.id} className="flex items-center gap-3 px-2 py-2.5 rounded-lg hover:bg-vl-elevated transition-colors group">
-        {/* Video # */}
-        <button
-          onClick={() => isOwner && startEdit(v)}
-          className={`font-mono text-sm font-semibold shrink-0 transition-colors ${isOwner ? 'text-vl-green hover:underline cursor-pointer' : 'text-vl-text cursor-default'}`}
-          title={isOwner ? 'Click to edit' : undefined}
-        >
-          #{v.video_number}
-        </button>
+        <div className="flex-1 min-w-0">
+          <div className="flex items-baseline gap-3 min-w-0">
+            {/* Video # (long IDs truncate instead of pushing the row off-screen) */}
+            <button
+              onClick={() => isOwner && startEdit(v)}
+              className={`font-mono text-sm font-semibold truncate text-left max-w-full sm:max-w-[45%] shrink-0 transition-colors ${isOwner ? 'text-vl-green hover:underline cursor-pointer' : 'text-vl-text cursor-default'}`}
+              title={isOwner ? `Edit #${v.video_number}` : `#${v.video_number}`}
+            >
+              #{v.video_number}
+            </button>
+            {/* Notes — same line on desktop */}
+            <span className="hidden sm:block flex-1 min-w-0 text-xs truncate text-vl-muted" title={v.notes || undefined}>
+              {v.notes || <span className="text-vl-subtle italic">—</span>}
+            </span>
+          </div>
+          {/* Phones: date + notes on a second line, so the date is never hidden */}
+          <div className="sm:hidden mt-0.5 min-w-0 text-[11px] leading-snug">
+            <span className="font-mono text-vl-subtle">{fmtDate(v.editing_date)}</span>
+            {v.notes && <p className="text-vl-muted line-clamp-2 break-words">{v.notes}</p>}
+          </div>
+        </div>
 
-        {/* Notes */}
-        <span className="flex-1 text-xs truncate text-vl-muted">
-          {v.notes || <span className="text-vl-subtle italic">—</span>}
-        </span>
-
-        {/* Date (hidden on xs) */}
+        {/* Date (desktop column) */}
         <span className="hidden sm:block text-xs text-vl-subtle font-mono shrink-0">
           {fmtDate(v.editing_date)}
         </span>
 
         {/* Status badge */}
-        <span className={v.status === 'progress' ? 'badge-progress' : 'badge-done'}>
+        <span className={`${v.status === 'progress' ? 'badge-progress' : 'badge-done'} shrink-0`}>
           <span className={`w-1.5 h-1.5 rounded-full ${v.status==='progress' ? 'bg-amber-400' : 'bg-emerald-400'}`}/>
           {v.status === 'progress' ? 'In Progress' : 'Completed'}
         </span>
 
-        {/* Edit icon */}
+        {/* Edit icon: always visible on touch screens (no hover there), hover-only with a mouse */}
         {isOwner && (
-          <button onClick={() => startEdit(v)} title="Edit"
-            className="opacity-0 group-hover:opacity-100 p-1 text-vl-subtle hover:text-vl-green rounded transition-all shrink-0">
-            <Edit2 size={13}/>
+          <button onClick={() => startEdit(v)} title="Edit" aria-label={`Edit #${v.video_number}`}
+            className="p-2 -m-1 text-vl-subtle hover:text-vl-green rounded-lg transition-all shrink-0 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100 focus-visible:opacity-100">
+            <Edit2 size={14}/>
           </button>
         )}
       </div>
@@ -468,7 +476,7 @@ export default function LedgerView({ profileId, profile, isOwner, currentUser })
           { key:'entries', label:'All Entries' },
         ].map(t => (
           <button key={t.key} onClick={() => setActiveTab(t.key)}
-            className={`px-5 py-2.5 text-xs font-semibold uppercase tracking-widest border-b-2 transition-all -mb-px whitespace-nowrap cursor-pointer ${
+            className={`flex-1 sm:flex-none px-2 sm:px-5 py-2.5 text-[11px] sm:text-xs font-semibold uppercase tracking-wider sm:tracking-widest border-b-2 transition-all -mb-px whitespace-nowrap cursor-pointer ${
               activeTab===t.key ? 'border-vl-green text-vl-green' : 'border-transparent text-vl-muted hover:text-vl-text2'
             }`}>
             {t.label}

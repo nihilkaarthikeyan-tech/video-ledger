@@ -65,7 +65,7 @@ export default function SignupPage() {
   }
 
   if (success) return (
-    <div className="min-h-[calc(100vh-56px)] flex items-center justify-center px-4 py-12">
+    <div className="min-h-[calc(100dvh-56px)] flex items-center justify-center px-4 py-12">
       <div className="w-full max-w-sm text-center">
         <div className="vl-card p-8">
           <div className="w-14 h-14 rounded-2xl bg-vl-green/12 border border-vl-green/25 flex items-center justify-center text-vl-green mx-auto mb-4">
@@ -94,7 +94,7 @@ export default function SignupPage() {
   )
 
   return (
-    <div className="min-h-[calc(100vh-56px)] flex items-center justify-center px-4 py-12">
+    <div className="min-h-[calc(100dvh-56px)] flex items-center justify-center px-4 py-12">
       <div className="w-full max-w-sm">
         <div className="text-center mb-8">
           <div className="w-12 h-12 rounded-2xl bg-vl-green/12 border border-vl-green/25 flex items-center justify-center text-vl-green mx-auto mb-4">
@@ -125,7 +125,7 @@ export default function SignupPage() {
                 value={email} onChange={e => setEmail(e.target.value)} placeholder="alex@company.com"/>
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="vl-label">Password *</label>
                 <input className="vl-input" type="password" required autoComplete="new-password"

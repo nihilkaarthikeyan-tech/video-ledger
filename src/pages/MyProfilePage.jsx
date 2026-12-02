@@ -140,7 +140,7 @@ export default function MyProfilePage() {
           <p className="text-xs text-vl-muted">
             {avatarFile
               ? <span className="text-vl-green font-medium">📎 {avatarFile.name}</span>
-              : 'Click the camera icon to change your photo (max 2 MB)'}
+              : 'Tap the camera icon to change your photo · max 2 MB'}
           </p>
           {profile?.avatar_url && !avatarFile && (
             <button type="button" onClick={handleRemovePhoto} disabled={saving}
@@ -198,7 +198,7 @@ export default function MyProfilePage() {
             <p className="text-xs text-red-300">
               Type <strong className="font-mono text-red-200">DELETE</strong> to confirm:
             </p>
-            <input className="vl-input border-red-900/80 text-xs font-mono" placeholder="Type DELETE"
+            <input className="vl-input border-red-900/80 font-mono" placeholder="Type DELETE" autoCapitalize="characters" autoComplete="off"
               value={deleteInput} onChange={e => setDeleteInput(e.target.value)}/>
             {error && <p className="text-red-400 text-xs">{error}</p>}
             <div className="flex gap-2">
